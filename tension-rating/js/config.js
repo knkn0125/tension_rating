@@ -4,14 +4,14 @@
 window.CONFIG = {
   // ---- 表示する研究者情報（★要編集） ----
   RESEARCHER: {
-    affiliation: '〇〇大学 〇〇学部 〇〇研究室',
-    name: '〇〇 〇〇',
-    contact: 'xxxx@example.ac.jp',
+    affiliation: '法政大学 情報科学部 音・言語メディア研究室',
+    name: '加藤 乃愛',
+    contact: 'noe.kato.4i@stu.hosei.ac.jp',
   },
 
   // ---- データ送信先：GASのWebアプリURL（★要編集） ----
   // 空のままだと送信せず、コンソールに出力するだけ（動作確認用）
-  GAS_URL: '',
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbye2rNlYHXr7DAvMWKiYBETgiUvEh2PJzpJQ3d4_4ArtUO0-l3ueyFUGlDxSDmqYdwZ2w/exec',
 
   // 曲リストのバージョン。曲を追加・削除したら v2, v3… と上げる
   SONGSET: 'v1',
@@ -47,6 +47,11 @@ window.CONFIG = {
     {
       title: '曲名', artist: '作者名', url: 'https://example.com/',
       license: 'CC BY 4.0', license_url: 'https://creativecommons.org/licenses/by/4.0/',
+      changes: '一部を切り出し、音量を調整',
+    },
+  ],
+};
+
       changes: '一部を切り出し、音量を調整',
     },
   ],
