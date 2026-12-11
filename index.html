@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>音楽の緊張感評定実験</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="debug-banner" hidden>DEBUGモード：データは本番とは別に保存されます</div>
+
+<main>
+
+<!-- 1. タイトル -->
+<section class="screen" id="s-title">
+  <h1>音楽の緊張感評定実験</h1>
+  <p>EDMを聴きながら、感じた緊張感をスライダーで評定していただく実験です。</p>
+  <dl class="info">
+    <dt>所要時間</dt>
+    <dd>1セット（5曲）約7〜8分。何セットでも、好きなところで終了できます。</dd>
+    <dt>準備するもの</dt>
+    <dd>イヤホンまたはヘッドホン（推奨）。できるだけ静かな場所で行ってください。</dd>
+  </dl>
+  <p class="researcher">
+    <span id="r-affiliation"></span><br>
+    <span id="r-name"></span>
+  </p>
+  <button class="btn" id="btn-title">次へ</button>
+</section>
+
+<!-- 2. 同意 -->
+<section class="screen" id="s-consent" hidden>
+  <h2>実験への参加について</h2>
+  <div class="scroll-box">
+    <p><b>目的：</b>音楽を聴いたときに感じる緊張感の変化を調べ、音楽の緊張感を推定するモデルの研究に利用します。</p>
+    <p><b>内容：</b>EDMの楽曲（1曲あたり1分前後）を聴きながら、感じた緊張感を画面のスライダーで連続的に評定していただきます。</p>
+    <p><b>参加の任意性：</b>参加は自由です。途中でいつでもやめることができ、やめても不利益はありません。</p>
+    <p><b>データの扱い：</b>氏名や連絡先などの個人を特定する情報は収集しません。回答はランダムな参加者IDで管理し、研究目的にのみ使用します。研究成果は個人が特定されない形で学会等で発表することがあります。</p>
+    <p><b>データの削除：</b>終了画面に表示される参加者IDをお知らせいただければ、データを削除します。</p>
+    <p><b>対象：</b>18歳以上の方</p>
+    <p><b>問い合わせ先：</b><span id="r-contact"></span></p>
+  </div>
+  <label class="check">
+    <input type="checkbox" id="chk-consent">
+    <span>上記の内容を理解し、参加に同意します</span>
+  </label>
+  <button class="btn" id="btn-consent" disabled>同意して進む</button>
+</section>
+
+<!-- 3. 参加者情報 -->
+<section class="screen" id="s-demo" hidden>
+  <h2>あなたについて</h2>
+  <form id="demo-form" novalidate>
+    <label>年齢
+      <input type="number" name="age" inputmode="numeric" min="18" max="100" required>
+    </label>
+    <label>性別
+      <select name="gender" required>
+        <option value="">選択してください</option>
+        <option>女性</option><option>男性</option><option>その他</option><option>回答しない</option>
+      </select>
+    </label>
+    <label>楽器演奏・歌唱の訓練を受けた年数（なければ0）
+      <input type="number" name="music_years" inputmode="numeric" min="0" max="80" required>
+    </label>
+    <label>音楽を聴く頻度
+      <select name="edm_freq" required>
+        <option value="">選択してください</option>
+        <option>ほぼ毎日</option><option>週に数回</option><option>月に数回</option><option>ほとんど聴かない</option>
+      </select>
+    </label>
+    <label>クラブやライブに行く頻度
+      <select name="live_exp" required>
+        <option value="">選択してください</option>
+        <option>年5回以上</option><option>年1〜4回</option><option>行ったことはあるが最近は行かない</option><option>行ったことがない</option>
+      </select>
+    </label>
+    <p class="error" id="demo-error" hidden>すべての項目に回答してください（年齢は18歳以上）。</p>
+    <button class="btn" type="submit">次へ</button>
+  </form>
+</section>
+
+<!-- 4. 緊張感の説明 -->
+<section class="screen" id="s-inst1" hidden>
+  <h2>評定していただくこと</h2>
+  <p>曲を聴きながら、そのときに感じている<b>緊張感（tension）の高まり</b>を評定していただきます。</p>
+  <p class="quote">「緊張感は、音楽の中で何か重要なことが起ころうとしている感覚」</p>
+  <p>音楽が好きか嫌いか、曲の良し悪しではなく、この感覚の強さだけに注目してください。</p>
+  <p>緊張(tension)の対の概念は解放(release)です。</p>
+  <p>緊張(何かが起こりそう!という期待)が高まり、それが叶ったら緊張は解放され、値は小さくなります。</p>
+  <button class="btn" id="btn-inst1">次へ</button>
+</section>
+
+<!-- 5. 操作方法 -->
+<section class="screen" id="s-inst2" hidden>
+  <h2>操作方法</h2>
+  <ul class="steps">
+    <li>曲が始まったら、画面のスライダーを指で左右に動かしてください。右ほど緊張感が高い状態です。</li>
+    <li>曲が終わるまで、<b>そのときの緊張感に合わせて動かし続けて</b>ください。</li>
+    <li>各曲はスライダーが左から30%の位置にある状態で始まります。</li>
+    <li>赤い線が「最大の緊張」の目安ですが、必要ならその右側まで動かしてもかまいません。スライダー全体を使ってください。</li>
+    <li>曲は途中で止められません。評定中は<b>ほかのアプリに切り替えたり画面を閉じたりしない</b>でください。</li>
+  </ul>
+  <button class="btn" id="btn-inst2">次へ（音量の調節）</button>
+</section>
+
+<!-- 6. 音量調節・再生機器 -->
+<section class="screen" id="s-volume" hidden>
+  <h2>音量の調節</h2>
+  <p>テスト音を再生し、<b>心地よく聴ける音量</b>に調節してください。実験中は音量を変えないでください。</p>
+  <p class="muted">iPhoneはマナーモードでも音が出ます。音が出ない場合は本体の音量を確認してください。</p>
+  <button class="btn btn-sub" id="btn-vol-play">テスト音を再生</button>
+  <label class="block-label">今使っている再生機器
+    <select id="sel-device">
+      <option value="">選択してください</option>
+      <option value="earphone">イヤホン</option>
+      <option value="headphone">ヘッドホン</option>
+      <option value="speaker">スピーカー（スマホ本体を含む）</option>
+    </select>
+  </label>
+  <button class="btn" id="btn-volume" disabled>次へ（練習）</button>
+</section>
+
+<!-- 曲の前の準備画面（練習・本番共通） -->
+<section class="screen" id="s-ready" hidden>
+  <p class="muted" id="ready-label"></p>
+  <h2 id="ready-title"></h2>
+  <p id="ready-text"></p>
+  <button class="btn" id="btn-ready">スタート</button>
+</section>
+
+<!-- 評定画面 -->
+<section class="screen screen-trial" id="s-trial" hidden>
+  <p class="trial-title" id="trial-title"></p>
+  <div class="slider" id="slider">
+    <div class="slider-max-label">最大の緊張</div>
+    <div class="slider-track"></div>
+    <div class="slider-ticks"></div>
+    <div class="slider-max"></div>
+    <div class="slider-thumb"></div>
+    <div class="slider-low-label">緊張なし</div>
+  </div>
+  <p class="trial-status" id="trial-status"></p>
+  <button class="btn btn-debug" id="btn-skip" hidden>[DEBUG] スキップ</button>
+</section>
+
+<!-- 曲を知っていたか -->
+<section class="screen" id="s-familiar" hidden>
+  <h2>今の曲を聴いたことがありましたか？</h2>
+  <div class="choice">
+    <button class="btn btn-sub" data-familiar="yes">はい</button>
+    <button class="btn btn-sub" data-familiar="no">いいえ</button>
+    <button class="btn btn-sub" data-familiar="unsure">わからない</button>
+  </div>
+</section>
+
+<!-- お知らせ（中断など） -->
+<section class="screen" id="s-notice" hidden>
+  <h2 id="notice-title"></h2>
+  <p id="notice-text"></p>
+  <button class="btn" id="btn-notice">次へ</button>
+</section>
+
+<!-- 続けるか -->
+<section class="screen" id="s-continue" hidden>
+  <h2 id="continue-title"></h2>
+  <p>このまま次のセット（<span id="next-set-n"></span>曲）に進みますか？<br>ここで終了しても大丈夫です。</p>
+  <div class="choice">
+    <button class="btn" id="btn-cont-yes">続ける</button>
+    <button class="btn btn-sub" id="btn-cont-no">ここで終了する</button>
+  </div>
+</section>
+
+<!-- 終了 -->
+<section class="screen" id="s-end" hidden>
+  <h2>ご協力ありがとうございました</h2>
+  <p id="end-text"></p>
+  <p class="pid-box">参加者ID：<b id="end-pid"></b></p>
+  <p class="muted">データの削除を希望する場合は、このIDを問い合わせ先までお知らせください。</p>
+  <p class="muted" id="send-status"></p>
+  <h3>使用楽曲</h3>
+  <ul class="credits" id="credits"></ul>
+  <p class="muted">このページは閉じてかまいません。</p>
+</section>
+
+</main>
+
+<audio id="audio" preload="auto" playsinline></audio>
+<audio id="audio-vol" preload="auto" playsinline loop></audio>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
