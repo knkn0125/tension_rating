@@ -430,7 +430,7 @@
   // 9. 実験の流れ
   // =========================================================
   async function main() {
-    if (DEBUG) $('debug-banner').hidden = false;
+    if (DEBUG) { $('debug-banner').hidden = false; $('btn-skip').hidden = false; }
     $('r-affiliation').textContent = C.RESEARCHER.affiliation;
     $('r-name').textContent = C.RESEARCHER.name;
     $('r-contact').textContent = C.RESEARCHER.contact;
@@ -514,7 +514,7 @@
     const pres = await runTrial({ id: 'practice', file: C.PRACTICE_FILE }, {
       label: '練習',
       title: '練習',
-      text: '30秒ほどの曲で操作を練習します。準備ができたら「スタート」を押してください。',
+      text: '1分ほどの曲で操作を練習します。準備ができたら「スタート」を押してください。',
     });
     send(trialPayload({ id: 'practice' }, pres, { is_practice: true, set_index: 0, pos_in_set: 0, familiar: '' }));
     await notice('練習が終わりました', 'ここから本番です。次の画面から1曲ずつ評定していただきます。');
@@ -525,6 +525,7 @@
       await runSet();
       if (remainingSongs() === 0 || state.setIndex >= C.MAX_SETS) break;
       $('continue-title').textContent = `セット ${state.setIndex} が終わりました`;
+      $('next-set-n').textContent = Math.min(C.SET_SIZE, remainingSongs());
       show('s-continue');
       const cont = await new Promise((resolve) => {
         $('btn-cont-yes').onclick = () => resolve(true);
